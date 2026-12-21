@@ -90,11 +90,17 @@ final class Aircraft {
     String removeFromWorld() {
         World w = Bukkit.getWorld(world);
         if (w == null) return "World is not loaded.";
-        for (Part p : parts) {
-            if (!homeBlock(w, p).getBlockData().matches(p.data())) {
-                return "The airport structure differs from the saved copy. Run /aircraft restore " + id
-                        + ", or delete and register it again.";
+        // Doors, levers, fence links etc. may change state: keep the current state.
+        // Only a different block type counts as a changed structure.
+        for (int i = 0; i < parts.size(); i++) {
+            Part p = parts.get(i);
+            Block block = homeBlock(w, p);
+            if (block.getType() != p.data().getMaterial()) {
+                return "Block changed at " + block.getX() + " " + block.getY() + " " + block.getZ()
+                        + ": expected " + p.data().getMaterial() + ", found " + block.getType()
+                        + ". Put it back, or delete and register again.";
             }
+            parts.set(i, new Part(p.x(), p.y(), p.z(), block.getBlockData()));
         }
         removed = true;
         if (!save()) {
