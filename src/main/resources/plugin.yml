@@ -1,15 +1,17 @@
 name: OMRAirlines
-version: 0.1.0
+version: 0.2.0
 main: com.omr.airlines.OMRAirlines
 api-version: '26.4.1'
 author: OMR
-description: Aircraft registration and key foundation for OMR Airlines.
+description: Controllable block-built aircraft.
 commands:
   aircraft:
-    description: OMR Airlines management command
-    usage: /aircraft <wand|create|key|list|info>
-    permission: omrairlines.manage
+    description: OMR Airlines command
+    usage: /aircraft <command>
 permissions:
   omrairlines.manage:
-    description: Allows managing aircraft registrations
+    description: Register and manage aircraft
     default: op
+  omrairlines.use:
+    description: Ride and fly aircraft (flying also needs authorization and a key)
+    default: true

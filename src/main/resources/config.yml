@@ -1,2 +1,27 @@
-# OMR Airlines aircraft registrations are stored here automatically.
+# Speeds are in blocks per second.
+flight:
+  max-speed: 12
+  reverse-speed: 2
+  acceleration: 3
+  deceleration: 4
+  takeoff-speed: 6
+  vertical-takeoff: false
+  turn-degrees-per-second: 30
+  climb-speed: 5
+  descent-speed: 4
+  max-pitch: 12
+  max-bank: 20
+autopilot:
+  cruise-altitude: 40
+collision:
+  enabled: true
+limits:
+  max-blocks: 1500
+passengers:
+  max: 8
+  seat-height-offset: 0.0
+effects:
+  sound: true
+  particles: true
+# Old v0.1.0 registrations stay here; aircraft are now saved in the aircraft/ folder.
 aircraft: {}
